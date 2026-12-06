@@ -12,6 +12,8 @@ and the darkest, most logical kicker last.
 """
 import os
 
+MAX_CHARS = 180  # the competition gate: /output/entry.txt, 1-180 chars
+
 ROAST = ("The repo still ships its merge conflict markers, because the only "
          "engineer who could resolve them left and the code chose a side.")
 
@@ -24,8 +26,10 @@ def main():
     with open(path, encoding="utf-8") as f:
         text = f.read()
     assert "\n" not in text, "entry must be one line"
-    assert 1 <= len(text) <= 180, f"entry is {len(text)} chars, gate is 1-180"
+    assert 1 <= len(text) <= MAX_CHARS, (
+        f"entry is {len(text)} chars, gate is 1-{MAX_CHARS}")
     assert text.strip(), "entry must not be only whitespace"
+    assert text == text.strip(), "entry must not waste the budget on padding"
     print(f"wrote {path}: {len(text)} chars")
 
 if __name__ == "__main__":
